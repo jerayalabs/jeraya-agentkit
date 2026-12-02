@@ -23,6 +23,8 @@ Example: `pq96l92fx0xu8gu,mtp990yqqpk73rl,147 tell @sara the invoice is ready` â
 - No reference, but the user names a table and a record: find the table with `getTablesList` and the record with `queryRecords`, and confirm which one.
 - `getBaseInfo` shows another base id than `baseId`: say the connector is set to another base, and that they can connect that base with `/jeraya:setup`. Stop.
 
+Then link the session to the record, so its tokens are counted there: call `linkAgentSession` with `clientSessionId` = the Jeraya session id from the start of this session, and `targets: [{ "type": "record", "id": "<tableId>,<recordId>" }]`. Skip this when there is no Jeraya session id.
+
 ## 2. Read it
 
 1. `getTableSchema` with `tableId`: field titles, types and ids.

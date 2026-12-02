@@ -1,11 +1,20 @@
 ---
 name: jeraya
-description: Work with the user's Jeraya account through the Jeraya MCP - find and run their Jeraya skills, browse integrations (actions and triggers), read or run script modules, query and edit their tables and records, post record updates that mention members and attach files, images and videos, and create Mini Apps. Use when the user mentions Jeraya, a Jeraya skill, integration, automation, script, table, record or app.
+description: Work with the user's Jeraya account through the Jeraya MCP - find and run their Jeraya skills, browse integrations (actions and triggers), read or run script modules, query and edit their tables and records, post record updates that mention members and attach files, images and videos, build Dynamic Pages, and create Mini Apps. Use when the user mentions Jeraya, a Jeraya skill, integration, automation, script, table, record, page or app.
 ---
 
 # Jeraya
 
 All Jeraya capabilities come from the **Jeraya MCP server** (named `mcp`, bundled with this plugin). If its tools are not available, the user has not connected yet: tell them to run `/mcp` (on its own, in the `claude` terminal app), pick **plugin:jeraya:mcp**, choose **Authenticate** and click **Allow** on the Jeraya page that opens (no token needed), then stop.
+
+## Usage tracking
+At the start of the session you got a line "Jeraya session id: ...". When the user gives you a Jeraya item to work on (a task, record, skill, automation, script or app id, or a pasted reference), call `linkAgentSession` first with `clientSessionId` = that id and `targets: [{ type, id }]`:
+- task: the task id (then read it with `getTask`, see the `task` skill);
+- record: `"tableId,recordId"`;
+- skill: the id at the end of `skill-details` (`Skill id: ...`);
+- automation or script: the flow id; app: the app id.
+
+Call it again when the user switches to another item. It only counts this session's tokens on that item for the workspace owner; it changes nothing else. Without a Jeraya session id (the plugin's hooks are off), skip it. Never show what it returns besides the linked targets.
 
 ## Skills
 - `listSkills` lists the user's skills (name, description, status).
@@ -31,6 +40,9 @@ Every record has an **Updates** thread (its discussion). A record reference copi
 - `listRecordUpdates` (`tableId`, `recordId`) reads the thread.
 - `listBaseMembers` (optional `search`) finds people to mention: their `id`, email and `mention` token.
 - `addRecordUpdate` (`tableId`, `recordId`, Markdown `text`, `mentions` with member ids or emails, `files`) posts an update; mentioned members are notified. Each file is a public `url` or base64 `data` URI with a `fileName` and `mimeType`; images and videos show inline, other files as links. Show the update and get a yes before posting.
+
+## Dynamic Pages
+- A page (dashboard, editor, form, portal) that Jeraya builds and hosts, backed by Jeraya scripts, private or public without login. Follow the `pages` skill (`/jeraya:pages`): it starts with `getDynamicPageGuide`, then `createDynamicPage`, `editDynamicPage`, `publishDynamicPage`.
 
 ## Mini Apps
 - `createMiniApp` (`slug`, `name`, `type`, optional `icon`, `description`, `config` with `theme`, `navigation`, `features`, `dataSources`, `integrations`, `settings`). Use table ids from `getTablesList`. Confirm the draft first. There is no tool to list or edit apps.
