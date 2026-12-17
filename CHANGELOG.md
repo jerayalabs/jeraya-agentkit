@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.1
+
+- `/jeraya:dashboard` times a step with the records still waiting in it, next to the completed-only time, so a step where pieces get stuck no longer looks fast. Charts round their values and show the time unit.
+
 ## 1.8.0
 
 - `/jeraya:dashboard` can time a process: number and chart widgets show how long records take to go from one status to another (In Review → Scheduled), read from each record's revision history, with no timestamp fields to add. Show the average, median, longest or total time, count records still waiting, and break the time down by any field, by who handed the record over or finished it, or by week. Ask "what makes our review slow?" and Claude builds the dashboard.
