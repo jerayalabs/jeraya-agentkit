@@ -65,7 +65,7 @@ The plugin connects to Jeraya's hosted MCP server at `https://api.jeraya.com/mcp
 - **Tables**: list tables, read schemas, query, count and aggregate records, create, update and delete them
 - **Record updates**: read a record's Updates thread and post updates that mention members and attach files, images and videos
 - **Automations**: create, update and run flows
-- **Dashboards**: build native dashboards of your tables (metrics, charts, tables, kanbans, filter bar) and change them widget by widget
+- **Dashboards**: build native dashboards of your tables (metrics, charts, tables, kanbans, filter bar, time between statuses) and change them widget by widget
 - **Apps**: create Mini Apps
 - **Tasks**: open a Focus Center task and its comments
 - **Usage tracking**: the tokens of a session that works on a Jeraya item are counted on that item (see below)

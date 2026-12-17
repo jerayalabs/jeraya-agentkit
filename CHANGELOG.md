@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.0
+
+- `/jeraya:dashboard` can time a process: number and chart widgets show how long records take to go from one status to another (In Review → Scheduled), read from each record's revision history, with no timestamp fields to add. Show the average, median, longest or total time, count records still waiting, and break the time down by any field, by who handed the record over or finished it, or by week. Ask "what makes our review slow?" and Claude builds the dashboard.
+
 ## 1.7.0
 
 - New `/jeraya:dashboard`: describe a dashboard (`/jeraya:dashboard create sales by region and month, with this month's total`) and Claude builds a native Jeraya dashboard on your tables: metrics, charts, tables, kanbans and a filter bar, opened in the app's Dashboards. Fields are checked against your tables before saving, and each widget's numbers come back so Claude can fix a wrong one. New tools: `getDashboardGuide`, `listDashboards`, `readDashboard`, `createDashboard`, `updateDashboard`, `deleteDashboard`.

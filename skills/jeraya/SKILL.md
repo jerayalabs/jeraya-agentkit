@@ -53,7 +53,7 @@ Every record has an **Updates** thread (its discussion). A record reference copi
 - `addRecordUpdate` (`tableId`, `recordId`, Markdown `text`, `mentions` with member ids or emails, `files`) posts an update; mentioned members are notified. Each file is a public `url` or base64 `data` URI with a `fileName` and `mimeType`; images and videos show inline, other files as links. Show the update and get a yes before posting.
 
 ## Dashboards
-- A native dashboard of metrics, charts, tables and kanbans on the base's tables, with a filter bar. Follow the `dashboard` skill (`/jeraya:dashboard`): it starts with `getDashboardGuide`, then `createDashboard` (all widgets in one call), `readDashboard`, `updateDashboard`, `listDashboards`. Prefer it to a Dynamic Page when the data is in Jeraya tables.
+- A native dashboard of metrics, charts, tables and kanbans on the base's tables, with a filter bar. It can also show how long records take between two statuses, from their revision history. Follow the `dashboard` skill (`/jeraya:dashboard`): it starts with `getDashboardGuide`, then `createDashboard` (all widgets in one call), `readDashboard`, `updateDashboard`, `listDashboards`. Prefer it to a Dynamic Page when the data is in Jeraya tables.
 
 ## Dynamic Pages
 - A page (dashboard, editor, form, portal) that Jeraya builds and hosts, backed by Jeraya scripts, private or public without login. Follow the `pages` skill (`/jeraya:pages`): it starts with `getDynamicPageGuide`, then `createDynamicPage`, `editDynamicPage`, `publishDynamicPage`.
