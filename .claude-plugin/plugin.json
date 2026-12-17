@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "jeraya",
-  "version": "1.5.0",
-  "description": "Use your Jeraya skills, integrations, scripts, tables, records, apps and pages from Claude Code, backed by the Jeraya MCP server",
+  "version": "1.7.0",
+  "description": "Use your Jeraya skills, integrations, scripts, tables, records, apps, dashboards and pages from Claude Code, backed by the Jeraya MCP server",
   "icon": "./.claude-plugin/icon.png",
   "author": {
     "name": "Jeraya",
@@ -21,6 +21,7 @@
     "apps",
     "tasks",
     "usage",
-    "pages"
+    "pages",
+    "dashboards"
   ]
 }

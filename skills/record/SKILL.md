@@ -56,6 +56,8 @@ Before posting, show the text, who is mentioned and the files, and get a yes, un
 
 ## 4. Change the record
 
+To add a file to one of the record's Attachment fields, use `uploadFile` with `tableId`, `recordId`, `field` and the file `name`, run the `curl` command it returns on the local file, then call `finishFileUpload` with its `upload_token`. The files already in the field are kept.
+
 For field changes, use `updateRecords` with `records: [{ id: recordId, fields: { "<Field title>": value } }]`, using the exact field titles from the schema. Show the old and new values and get a yes first. To write the record's document body, use the `content` field in Markdown. Don't put updates there.
 
 ## Notes

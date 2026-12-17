@@ -1,6 +1,6 @@
 ---
 name: jeraya
-description: Work with the user's Jeraya account through the Jeraya MCP - find and run their Jeraya skills, browse integrations (actions and triggers), read or run script modules, query and edit their tables and records, post record updates that mention members and attach files, images and videos, build Dynamic Pages, and create Mini Apps. Use when the user mentions Jeraya, a Jeraya skill, integration, automation, script, table, record, page or app.
+description: Work with the user's Jeraya account through the Jeraya MCP - find and run their Jeraya skills, browse integrations (actions and triggers), create, read, change or run scripts, query and edit their tables and records, post record updates that mention members and attach files, images and videos, build dashboards and Dynamic Pages, and create Mini Apps. Use when the user mentions Jeraya, a Jeraya skill, integration, automation, script, table, record, dashboard, page or app.
 ---
 
 # Jeraya
@@ -26,8 +26,12 @@ Call it again when the user switches to another item. It only counts this sessio
 - `execute-integration` runs a function. It can have side effects: only run it when the user asked, and confirm the inputs first.
 
 ## Scripts
-- `readScriptModule` with a module id shows the source and exported functions.
-- `runScript` (`module_id`, `scriptName`, `inputs`) runs one. Confirm the inputs with the user first.
+- Before writing or changing a script's code, load the `script` skill (`/jeraya:script`) and follow it with its `reference.md`: the script format and the integration lookups it requires.
+- `createScript` (`name`, `code`, `description`, optional `skill_id`) creates one. With `skill_id` it is attached to that skill and shows in its files.
+- `readScript` with a `script_id` shows the source and exported functions.
+- `updateScript` (`script_id` + `code`, `name` or `description`) changes one; `code` replaces the whole source.
+- `deleteScript` deletes one. It cannot be undone: confirm with the user first.
+- `runScript` (`script_id`, `scriptName`, `inputs`) runs one. Confirm the inputs with the user first.
 
 ## Tables and records
 - `getTablesList` lists tables; tools take a `tableId`, so resolve names through it. `getTableSchema` gives fields (with ids) and views.
@@ -35,11 +39,21 @@ Call it again when the user switches to another item. It only counts this sessio
 - `createRecords`, `updateRecords`, `deleteRecords` change data: confirm first; for deletes show the rows and get an explicit yes.
 - `createTable` (with `listMenu` / `createMenuGroup` for folders) creates a table, where the server offers it.
 
+## Files
+Upload a file to Jeraya storage: into a Library folder, or onto a record's Attachment field.
+- `uploadFile` with `name` and either `parentId` (a folder id from `listMenu`; omit for the Library root) or `tableId` + `recordId` + `field` (the Attachment field title).
+- A file on disk: `uploadFile` returns `upload_url` and a `curl` command. Run it with Bash, replacing the `<path to …>` placeholder with the file's path, then call `finishFileUpload` with the `upload_token`. Never read a binary file into the conversation to send it; let curl send the bytes. The URL is valid for 2 hours.
+- A small file you write yourself (under ~100 KB): pass `content` (text) or `content_base64` to `uploadFile`; it is saved at once, with no `finishFileUpload`.
+- Attaching to a record adds the file to the field and keeps the files already there. It needs Editor access. Say what you will upload and where, and get a yes first, unless the user asked for that upload.
+
 ## Record updates
 Every record has an **Updates** thread (its discussion). A record reference copied from the app looks like `/jeraya:record baseId,tableId,recordId` (e.g. `pq96l92fx0xu8gu,mtp990yqqpk73rl,147`): follow the `record` skill for it.
 - `listRecordUpdates` (`tableId`, `recordId`) reads the thread.
 - `listBaseMembers` (optional `search`) finds people to mention: their `id`, email and `mention` token.
 - `addRecordUpdate` (`tableId`, `recordId`, Markdown `text`, `mentions` with member ids or emails, `files`) posts an update; mentioned members are notified. Each file is a public `url` or base64 `data` URI with a `fileName` and `mimeType`; images and videos show inline, other files as links. Show the update and get a yes before posting.
+
+## Dashboards
+- A native dashboard of metrics, charts, tables and kanbans on the base's tables, with a filter bar. Follow the `dashboard` skill (`/jeraya:dashboard`): it starts with `getDashboardGuide`, then `createDashboard` (all widgets in one call), `readDashboard`, `updateDashboard`, `listDashboards`. Prefer it to a Dynamic Page when the data is in Jeraya tables.
 
 ## Dynamic Pages
 - A page (dashboard, editor, form, portal) that Jeraya builds and hosts, backed by Jeraya scripts, private or public without login. Follow the `pages` skill (`/jeraya:pages`): it starts with `getDynamicPageGuide`, then `createDynamicPage`, `editDynamicPage`, `publishDynamicPage`.

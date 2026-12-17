@@ -1,8 +1,21 @@
 # Changelog
 
+## 1.7.0
+
+- New `/jeraya:dashboard`: describe a dashboard (`/jeraya:dashboard create sales by region and month, with this month's total`) and Claude builds a native Jeraya dashboard on your tables: metrics, charts, tables, kanbans and a filter bar, opened in the app's Dashboards. Fields are checked against your tables before saving, and each widget's numbers come back so Claude can fix a wrong one. New tools: `getDashboardGuide`, `listDashboards`, `readDashboard`, `createDashboard`, `updateDashboard`, `deleteDashboard`.
+
+## 1.6.0
+
+- New file upload tools: `uploadFile` and `finishFileUpload` put a local file into a Library folder or onto a record's Attachment field. `uploadFile` returns a signed URL and a `curl` command, so the file's bytes go straight to storage and never through the conversation. Small text files can be passed inline in one call.
+
+- New `/jeraya:pages`: describe a page (`/jeraya:pages create a dashboard of my social media stats`) and Claude writes its Jeraya script backend and a React page, which Jeraya builds and hosts: no dev workspace. Pages are private to the base or public without login, and only call the script functions their `page.json` declares. New tools: `getDynamicPageGuide`, `listDynamicPages`, `readDynamicPage`, `createDynamicPage`, `editDynamicPage`, `publishDynamicPage`, `deleteDynamicPage`.
+
 ## 1.5.0
 
 - New `/jeraya:pages`: describe a page (`/jeraya:pages create a dashboard of my social media stats`) and Claude writes its Jeraya script backend and a React page, which Jeraya builds and hosts: no dev workspace. Pages are private to the base or public without login, and only call the script functions their `page.json` declares. New tools: `getDynamicPageGuide`, `listDynamicPages`, `readDynamicPage`, `createDynamicPage`, `editDynamicPage`, `publishDynamicPage`, `deleteDynamicPage`.
+- Script tools renamed and completed: `createScript` (pass `skill_id` to add the script to a skill's files), `readScript`, `updateScript` and `deleteScript`. They replace `createScriptModule`, `readScriptModule` and `editScriptModule`. `runScript` takes `script_id` (`module_id` still works).
+- `/jeraya:skill` shows how to run a skill's scripts (`runScript` with the `script_id` and function from the skill's Files) and how to add a new script to the skill (`createScript` with its `skill_id`).
+- `/jeraya:script` now also writes and fixes Jeraya scripts, and loads on its own when you ask for one. It looks up every integration function before using it and follows the new script API reference (`skills/script/reference.md`).
 
 ## 1.4.0
 

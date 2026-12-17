@@ -32,6 +32,7 @@ Read the schema first (`getTableSchema`) so field names and ids are exact, then 
 | Sum / avg / min / max / unique / % filled, earliest date... | `aggregate_single` | `aggregations: [{ field, type }]`, where `field` is the field **Id** from the schema, not its title. Optional `where`, `viewId`. |
 | One row by id | `getRecord` | `recordId`; `fields` is a comma-separated string. |
 | Read a file in an Attachment field | `readAttachment` | Pass the attachment objects exactly as returned in the record. |
+| Add a file to an Attachment field | `uploadFile` → `finishFileUpload` | `uploadFile` with `tableId`, `recordId`, `field` and the file `name`; run the `curl` it returns on the local file, then `finishFileUpload` with `upload_token`. Small text: pass `content` and skip the second step. Keeps the files already in the field. |
 | Add rows | `createRecords` | `records: [{ fields: { "<Field title>": value } }]`. |
 | Change rows | `updateRecords` | `records: [{ id, fields: { ... } }]`. Find the ids with `queryRecords` first. |
 | Remove rows | `deleteRecords` | `records: [{ id }]`. |
