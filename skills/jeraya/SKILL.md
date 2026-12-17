@@ -1,6 +1,6 @@
 ---
 name: jeraya
-description: Work with the user's Jeraya account through the Jeraya MCP - find and run their Jeraya skills, browse integrations (actions and triggers), create, read, change or run scripts, query and edit their tables and records, post record updates that mention members and attach files, images and videos, build dashboards and Dynamic Pages, and create Mini Apps. Use when the user mentions Jeraya, a Jeraya skill, integration, automation, script, table, record, dashboard, page or app.
+description: Work with the user's Jeraya account through the Jeraya MCP - find and run their Jeraya skills, browse integrations (actions and triggers), create, read, change or run scripts, query and edit their tables and records, post record updates that mention members and attach files, images and videos, build dashboards, canvases and Dynamic Pages, and create Mini Apps. Use when the user mentions Jeraya, a Jeraya skill, integration, automation, script, table, record, dashboard, canvas, page or app.
 ---
 
 # Jeraya
@@ -54,6 +54,9 @@ Every record has an **Updates** thread (its discussion). A record reference copi
 
 ## Dashboards
 - A native dashboard of metrics, charts, tables and kanbans on the base's tables, with a filter bar. It can also show how long records take between two statuses, from their revision history. Follow the `dashboard` skill (`/jeraya:dashboard`): it starts with `getDashboardGuide`, then `createDashboard` (all widgets in one call), `readDashboard`, `updateDashboard`, `listDashboards`. Prefer it to a Dynamic Page when the data is in Jeraya tables.
+
+## Canvases
+- A board in the base's Spaces where record cards, notes, frames, headings and images are laid out and joined by arrows: a process, a project plan, how records relate. Follow the `canvas` skill (`/jeraya:canvas`): `createCanvas` (items and links in one call), `readCanvas`, `updateCanvas`; `listMenu` lists canvases (type `CANVAS`).
 
 ## Dynamic Pages
 - A page (dashboard, editor, form, portal) that Jeraya builds and hosts, backed by Jeraya scripts, private or public without login. Follow the `pages` skill (`/jeraya:pages`): it starts with `getDynamicPageGuide`, then `createDynamicPage`, `editDynamicPage`, `publishDynamicPage`.

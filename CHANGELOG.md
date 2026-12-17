@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.0
+
+- New `/jeraya:canvas`: describe what to map (`/jeraya:canvas create our onboarding flow with the open deals of each step`) and Claude lays it out on a canvas in your Spaces: record cards from your tables, notes, frames, headings and images, joined by labelled arrows. Items are placed for Claude when it gives no position, inside frames that grow to hold them. Change a canvas item by item, lock or unlock it, or ask Claude what is on one. New tools: `createCanvas`, `readCanvas`, `updateCanvas`; `listMenu` now lists canvases.
+
 ## 1.8.1
 
 - `/jeraya:dashboard` times a step with the records still waiting in it, next to the completed-only time, so a step where pieces get stuck no longer looks fast. Charts round their values and show the time unit.
