@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.10.0
+
+- `/jeraya:canvas` makes designs: banners, social posts, cards, slides and templates in HTML and CSS, placed on the canvas at the size you need. Open the canvas and double-click a design to rewrite its words, change its colours and sizes, replace its pictures, or edit its code. `/jeraya:canvas create a 1080×1080 post for our autumn launch` is enough to start. No scripts: designs animate with CSS. `createCanvas` and `updateCanvas` take a new item type, `html`, and `readCanvas` returns its code with the edits people made.
+
 ## 1.9.0
 
 - New `/jeraya:canvas`: describe what to map (`/jeraya:canvas create our onboarding flow with the open deals of each step`) and Claude lays it out on a canvas in your Spaces: record cards from your tables, notes, frames, headings and images, joined by labelled arrows. Items are placed for Claude when it gives no position, inside frames that grow to hold them. Change a canvas item by item, lock or unlock it, or ask Claude what is on one. New tools: `createCanvas`, `readCanvas`, `updateCanvas`; `listMenu` now lists canvases.

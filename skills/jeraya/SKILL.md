@@ -56,7 +56,7 @@ Every record has an **Updates** thread (its discussion). A record reference copi
 - A native dashboard of metrics, charts, tables and kanbans on the base's tables, with a filter bar. It can also show how long records take between two statuses, from their revision history. Follow the `dashboard` skill (`/jeraya:dashboard`): it starts with `getDashboardGuide`, then `createDashboard` (all widgets in one call), `readDashboard`, `updateDashboard`, `listDashboards`. Prefer it to a Dynamic Page when the data is in Jeraya tables.
 
 ## Canvases
-- A board in the base's Spaces where record cards, notes, frames, headings and images are laid out and joined by arrows: a process, a project plan, how records relate. Follow the `canvas` skill (`/jeraya:canvas`): `createCanvas` (items and links in one call), `readCanvas`, `updateCanvas`; `listMenu` lists canvases (type `CANVAS`).
+- A board in the base's Spaces where record cards, notes, frames, headings, images and HTML + CSS designs are laid out and joined by arrows: a process, a project plan, how records relate, or banners, posts and templates people edit on the board. Follow the `canvas` skill (`/jeraya:canvas`): `createCanvas` (items and links in one call), `readCanvas`, `updateCanvas`; `listMenu` lists canvases (type `CANVAS`).
 
 ## Dynamic Pages
 - A page (dashboard, editor, form, portal) that Jeraya builds and hosts, backed by Jeraya scripts, private or public without login. Follow the `pages` skill (`/jeraya:pages`): it starts with `getDynamicPageGuide`, then `createDynamicPage`, `editDynamicPage`, `publishDynamicPage`.

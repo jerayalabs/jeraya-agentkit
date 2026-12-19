@@ -66,7 +66,7 @@ The plugin connects to Jeraya's hosted MCP server at `https://api.jeraya.com/mcp
 - **Record updates**: read a record's Updates thread and post updates that mention members and attach files, images and videos
 - **Automations**: create, update and run flows
 - **Dashboards**: build native dashboards of your tables (metrics, charts, tables, kanbans, filter bar, time between statuses) and change them widget by widget
-- **Canvases**: lay out record cards, notes, frames, headings and images on a board in your Spaces, joined by arrows, and change them item by item
+- **Canvases**: lay out record cards, notes, frames, headings and images on a board in your Spaces, joined by arrows, and change them item by item; make banners, posts, slides and templates in HTML and CSS that people edit on the board
 - **Apps**: create Mini Apps
 - **Tasks**: open a Focus Center task and its comments
 - **Usage tracking**: the tokens of a session that works on a Jeraya item are counted on that item (see below)
@@ -82,7 +82,7 @@ The plugin connects to Jeraya's hosted MCP server at `https://api.jeraya.com/mcp
 | `/jeraya:table [name] [request]` | List tables, show one, query, count, aggregate or edit records |
 | `/jeraya:record baseId,tableId,recordId [request]` | Open a record from its copied reference, read its updates, post an update (mentions, files, images, videos) or edit it |
 | `/jeraya:dashboard create <what to show>` | Build a dashboard of your tables, or `edit <id> <change>`, `list` |
-| `/jeraya:canvas create <what to map>` | Map a process, project or how records relate on a canvas, or `edit <id> <change>`, `read <id>`, `list` |
+| `/jeraya:canvas create <what to map or design>` | Map a process, project or how records relate on a canvas, or design a banner, post or template, or `edit <id> <change>`, `read <id>`, `list` |
 | `/jeraya:app <name> [purpose]` | Create a Mini App wired to your tables and integrations |
 | `/jeraya:task <task id> [request]` | Open a Focus Center task, link the session to it and work on it |
 
