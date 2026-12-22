@@ -5,7 +5,7 @@ argument-hint: [skill name]
 disable-model-invocation: true
 ---
 
-Use the Jeraya MCP connector (`plugin:jeraya:mcp`).
+Use the Jeraya MCP connector.
 
 - If `$ARGUMENTS` is empty: call `listSkills` (no arguments) and show a markdown table (Name, Description, Status, Updated), newest first, with the total count below.
 - If `$ARGUMENTS` is set: call `skill-details` with `skill_name` = `$ARGUMENTS`. If it is not found, call `listSkills` and suggest the closest names. Before following the skill's instructions, link the session to it so its tokens are counted there: call `linkAgentSession` with `clientSessionId` = the Jeraya session id from the start of this session and `targets: [{ "type": "skill", "id": "<the skill's id>" }]` (skip when there is no Jeraya session id). Then follow the instructions.
@@ -32,4 +32,4 @@ When the user asks to add a script to the skill, or the skill needs one that doe
 4. Call `skill-details` again: the script is now in the Files section with its functions. Offer to test it with `runScript` (see above).
 5. If the skill's instructions should tell future runs when to use the script, give the user the sentence to add in the skill editor (they can drag the script from the Files panel into the text). Don't rewrite the skill's content with `updateFlow`: it is stored as editor blocks, not the Markdown you read, and replacing it can break the skill.
 
-If the connector is not available, say the Jeraya MCP is not connected and stop.
+If the connector is not available, tell the user to run `/jeraya:setup` and stop.

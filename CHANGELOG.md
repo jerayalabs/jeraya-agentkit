@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.11.0
+
+- `/jeraya:canvas` designs are written in Jerx now: React-style markup with Tailwind classes, checked line by line, so a mistake comes back with its fix instead of a broken design. Designs can be clickable mock-ups too: double-click one on the board to try its buttons and tabs, or open "Edit Jerx code" for the code next to a live preview. `createCanvas` and `updateCanvas` take a new item type, `jerx` (with `code`), and the new `getCanvasDesignGuide` tool explains the language. Existing `html` designs still show and can still be changed.
+- The plugin explains how to work outside Claude Code: `/jeraya:setup` and the README now give the steps for chat, Cowork and the Claude side panel in Chrome (add the marketplace to your claude.ai account, then connect the connector on the plugin's page). Claude can also load the setup steps on its own when the Jeraya tools are missing.
+- Session linking for usage tracking no longer depends on the tool name Claude Code gives the Jeraya server, so it also works when the tools come from an account connector.
+
 ## 1.10.0
 
 - `/jeraya:canvas` makes designs: banners, social posts, cards, slides and templates in HTML and CSS, placed on the canvas at the size you need. Open the canvas and double-click a design to rewrite its words, change its colours and sizes, replace its pictures, or edit its code. `/jeraya:canvas create a 1080×1080 post for our autumn launch` is enough to start. No scripts: designs animate with CSS. `createCanvas` and `updateCanvas` take a new item type, `html`, and `readCanvas` returns its code with the edits people made.

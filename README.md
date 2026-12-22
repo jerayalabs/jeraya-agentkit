@@ -2,11 +2,29 @@
 
 # Jeraya Agent Kit
 
-Bring [Jeraya](https://jeraya.com) into your AI tools: a plugin that connects Claude Code to the Jeraya MCP server, plus skills to work with your Jeraya skills, integrations, scripts, tables and apps.
+Bring [Jeraya](https://jeraya.com) into your AI tools: a plugin that connects Claude to the Jeraya MCP server, plus skills to work with your Jeraya skills, integrations, scripts, tables and apps.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ## Installation
+
+Claude keeps two separate lists of plugins. Install in the one you use, or in both:
+
+| Where you use Claude | Where to install |
+|---|---|
+| Chat, Cowork, the Claude side panel in Chrome | Your claude.ai account (it also syncs to Claude Code) |
+| Claude Code only | The `/plugin` command, on that computer. It does **not** reach your account |
+
+### Chat, Cowork and Chrome
+
+1. Open [your plugins](https://claude.ai/customize/plugins/yours), then **Add > Add marketplace**, and enter `jerayalabs/jeraya-agentkit`.
+2. Install **jeraya** from it. If you uploaded an older Jeraya zip before, remove that one first.
+3. Open the plugin and, under **Connectors**, add or connect the Jeraya connector. Pick a base and click **Allow**. On Team and Enterprise plans an Owner adds the connector for the organization first.
+4. Start a new chat or Cowork task.
+
+To get new versions, turn on **Sync automatically** on the marketplace, or select **Check for updates**.
+
+The side panel in Chrome uses the account's plugins when it runs as a Cowork session. The classic side panel is a different experience: see [Claude in Chrome](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome).
 
 ### Claude Code
 
@@ -39,9 +57,9 @@ claude plugin marketplace update jeraya
 claude plugin update jeraya@jeraya
 ```
 
-### Claude Desktop and claude.ai
+### Connector only, without the plugin
 
-Settings > Connectors > **Add custom connector**, URL `https://api.jeraya.com/mcp`, then **Connect**.
+This gives chat and Cowork the Jeraya tools, without the skills and `/jeraya:` commands. Settings > Connectors > **Add custom connector**, URL `https://api.jeraya.com/mcp`, then **Connect**.
 
 ### Other agents
 
@@ -96,7 +114,7 @@ When you give Claude a Jeraya task, record, skill, automation, script or app to 
 - **Only linked sessions** are reported. A session that never touches a Jeraya item sends nothing.
 - Tokens used before the link in the same session count on the first item.
 - The plugin keeps a per-session report key in its data folder (readable only by you). It can only add usage for that session, and it expires after 30 days.
-- Claude Code only (terminal, desktop app, IDEs): Claude Desktop chat and claude.ai have no plugin hooks.
+- It needs plugin hooks, which run in Claude Code and Cowork. Plain chat skips them, so its use is not counted.
 - To turn it off, disable the plugin's hooks, or uninstall the plugin.
 
 ## Layout

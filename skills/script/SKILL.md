@@ -4,7 +4,7 @@ description: Write, read, change or run a Jeraya script - TypeScript that calls 
 argument-hint: [script id] [function name]
 ---
 
-Use the Jeraya MCP connector (`plugin:jeraya:mcp`; in Claude Code its tools are named `mcp__plugin_jeraya_mcp__<tool>`). The tool names below are the bare names.
+Use the Jeraya MCP connector (its tools have a prefix that depends on the app, such as `mcp__plugin_jeraya_mcp__<tool>` in Claude Code). The tool names below are the bare names.
 
 ## Read or run a script
 - `$ARGUMENTS` starts with a script id: call `readScript` with it and show the code and the exported function names.

@@ -4,7 +4,7 @@ description: Create or change a native Jeraya dashboard - metric numbers, bar/li
 argument-hint: create <what to show> | edit <dashboardId> <change> | list
 ---
 
-Use the Jeraya MCP connector (`plugin:jeraya:mcp`; in Claude Code its tools are named `mcp__plugin_jeraya_mcp__<tool>`). The tool names below are the bare names. If the tools are not available, tell the user to run `/jeraya:setup` and stop.
+Use the Jeraya MCP connector (its tools have a prefix that depends on the app, such as `mcp__plugin_jeraya_mcp__<tool>` in Claude Code). The tool names below are the bare names. If the tools are not available, tell the user to run `/jeraya:setup` and stop.
 
 First call `getDashboardGuide`. It is the only source for the widget format: follow it exactly.
 

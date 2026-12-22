@@ -19,7 +19,7 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "mcp__plugin_jeraya_mcp__linkAgentSession",
+        "matcher": "mcp__.+__linkAgentSession",
         "hooks": [
           {
             "type": "command",
